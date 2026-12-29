@@ -47,6 +47,7 @@
 	<link rel="stylesheet" href="assets/css/oslim-responsive.css" />
     <link rel="stylesheet" href="assets/css/innovborders-brand.css" />
 	<link rel="stylesheet" href="assets/css/open-conversations.css" />
+	<link rel="stylesheet" href="assets/css/careers-slide.css" />
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
     <link rel="preload" as="image" href="https://images.unsplash.com/photo-1634937734976-7b0432527d5d?auto=format&amp;fit=crop&amp;w=2000&amp;q=82" fetchpriority="high">
 	<!-- Google tag (gtag.js) -->
@@ -145,6 +146,30 @@
         "delay": 10000
     }}'>
 				<div class="swiper-wrapper">
+
+                    <!-- Job opening: removed automatically after the application deadline -->
+                    <div class="swiper-slide careers-slide" data-expires="2027-01-10T23:59:59+01:00">
+                        <div class="image-layer" aria-hidden="true"></div>
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-xl-12">
+                                    <div class="main-slider__content">
+                                        <span class="section-title__tagline">We are hiring</span>
+                                        <h2>Social Media, Programmes &amp; Partnerships Lead</h2>
+                                        <p class="careers-slide__summary">Fully remote. Four working days a week.</p>
+                                        <p class="careers-slide__deadline">Apply by January 10, 2027</p>
+                                        <a href="careers" class="thm-btn">View the role</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <script>
+                        (function () {
+                            var slide = document.querySelector(".careers-slide");
+                            if (slide && Date.now() > Date.parse(slide.getAttribute("data-expires"))) slide.remove();
+                        })();
+                    </script>
 
                     <!-- Featured programme: Diaries of Project Managers — Cohort 1 -->
                     <div class="swiper-slide open-conversations-slide">

@@ -1,0 +1,41 @@
+/* Homepage hero slide for the Careers opening. Artwork designed in Figma;
+   text, button and animation use the shared .main-slider-two components. */
+.main-slider .swiper-slide.careers-slide { height: auto; background-color: #3a0a5a; }
+.main-slider .careers-slide .image-layer,
+.main-slider .swiper-slide-active.careers-slide .image-layer {
+  background-image: url("../images/careers-hero.webp");
+  background-position: center bottom;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.main-slider-two .careers-slide h2 {
+  max-width: 900px;
+  margin: 0 auto 24px;
+  font-size: clamp(38px, 5vw, 70px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.careers-slide .careers-slide__summary {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.careers-slide .careers-slide__deadline {
+  margin: 0 0 28px;
+  color: var(--brand-accent, #fca311);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+@media (max-width: 991px) {
+  .main-slider .careers-slide .image-layer,
+  .main-slider .swiper-slide-active.careers-slide .image-layer {
+    background-image: url("../images/careers-hero-mobile.webp");
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .careers-slide h2, .careers-slide .thm-btn { transition: none !important; }
+}
