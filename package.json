@@ -1,0 +1,8 @@
+{
+  "name": "innovborders-website",
+  "private": true,
+  "description": "InnovBorders static website with a contact form function",
+  "dependencies": {
+    "nodemailer": "^11.4.1"
+  }
+}

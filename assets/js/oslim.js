@@ -351,7 +351,7 @@
         }
       },
       submitHandler: function (form) {
-        // sending value with ajax request (FormSubmit)
+        // sending value with ajax request (api/contact.js)
         var $form = $(form);
         var $result = $form.parent().find(".result").empty();
         var $button = $form.find('button[type="submit"]').prop("disabled", true);
@@ -359,7 +359,7 @@
           $result.empty().append($("<p>").addClass(type).css("margin-top", "20px").text(text));
         };
         $.ajax({
-          url: $form.attr("action").replace("formsubmit.co/", "formsubmit.co/ajax/"),
+          url: $form.attr("action"),
           method: "POST",
           dataType: "json",
           data: $form.serialize()
