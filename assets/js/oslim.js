@@ -351,17 +351,33 @@
         }
       },
       submitHandler: function (form) {
-        // sending value with ajax request
-        $.post(
-          $(form).attr("action"),
-          $(form).serialize(),
-          function (response) {
-            $(form).parent().find(".result").append(response);
-            $(form).find('input[type="text"]').val("");
-            $(form).find('input[type="email"]').val("");
-            $(form).find("textarea").val("");
-          }
-        );
+        // sending value with ajax request (FormSubmit)
+        var $form = $(form);
+        var $result = $form.parent().find(".result").empty();
+        var $button = $form.find('button[type="submit"]').prop("disabled", true);
+        var showResult = function (type, text) {
+          $result.empty().append($("<p>").addClass(type).css("margin-top", "20px").text(text));
+        };
+        $.ajax({
+          url: $form.attr("action").replace("formsubmit.co/", "formsubmit.co/ajax/"),
+          method: "POST",
+          dataType: "json",
+          data: $form.serialize()
+        })
+          .done(function (response) {
+            if (response && String(response.success) === "true") {
+              showResult("success", "Thanks for contacting us. We will contact you ASAP!");
+              form.reset();
+            } else {
+              showResult("error", "Your message was not sent. Please email contact@innovborders.com instead.");
+            }
+          })
+          .fail(function () {
+            showResult("error", "Your message was not sent. Please email contact@innovborders.com instead.");
+          })
+          .always(function () {
+            $button.prop("disabled", false);
+          });
         return false;
       }
     });
