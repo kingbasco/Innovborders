@@ -1,0 +1,17 @@
+/* Careers page: small additions to the programme page (oc-) styles. */
+.careers-status { font-size:14px; font-weight:800; line-height:1.5; margin:0 0 14px; color:var(--oc-ink)!important; }
+.careers-status::after { content:""; display:block; width:48px; border-bottom:3px solid var(--oc-accent); margin-top:6px; }
+.careers-page .oc-page-hero h1 { font-size:clamp(36px,4.4vw,58px); }
+.careers-list { list-style:none; margin:0; padding:0; max-width:720px; }
+.careers-list li, .careers-page .oc-experience-list .careers-list li {
+  display:block; position:relative; padding:0 0 12px 24px; border:0;
+  color:var(--oc-muted); font-size:17px; line-height:1.6;
+}
+.careers-list li::before { content:""; position:absolute; left:0; top:.62em; width:8px; height:8px; background:var(--oc-accent); }
+.careers-page .oc-section .oc-detail-grid p { margin:0 0 18px; }
+.careers-schedule { align-items:start; }
+.careers-schedule .oc-event-facts div { grid-template-columns:150px 1fr; }
+.careers-page .oc-cta a.oc-quiet-link { color:#fff; font-size:inherit; }
+.careers-page [hidden] { display:none!important; }
+.careers-page section[id] { scroll-margin-top:90px; }
+@media (max-width:575px) { .careers-schedule .oc-event-facts div { grid-template-columns:125px 1fr; } }
