@@ -1,32 +1,12 @@
 {
-  "routes": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "src": "^innovborders.com/(.*)",
-      "headers": {
-        "Location": "https://www.innovborders.com/$1"
-      },
-      "status": 301
-    },
-    {
-      "src": "^/open-conversations(?:\\.html)?/?$",
-      "headers": {
-        "Location": "/diaries-of-project-managers"
-      },
-      "status": 301
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/$1.html",
-      "headers": {
-        "Cache-Control": "public, max-age=0, must-revalidate"
-      }
-    },
-    {
-      "src": "/(.*)/",
-      "dest": "/$1.html",
-      "headers": {
-        "Cache-Control": "public, max-age=0, must-revalidate"
-      }
+      "source": "/open-conversations",
+      "destination": "/diaries-of-project-managers",
+      "permanent": true
     }
   ]
 }
